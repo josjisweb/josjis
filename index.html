@@ -83,8 +83,10 @@ document.getElementById('btnNaik').onclick=function(){
 document.getElementById('btnKeluar').onclick=function(){
   document.getElementById('popupKeluar').classList.remove('show');
   berhentiMic();
+  kursi=kursi.map(function(k){return k.peerId===peer.id?{nama:'',peerId:''}:k;});
+  gambar();
   if(sayaHost)prosesTurun(peer.id);
-  else koneksiHost.send({type:'turun'});
+  else if(koneksiHost&&koneksiHost.open)koneksiHost.send({type:'turun'});
   kursiSaya=-1;
   status('Kau keluar dari kursi. Masih bisa melihat dan mendengar mereka berbincang.');
 };
