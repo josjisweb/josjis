@@ -2,75 +2,102 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JOSJIS</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;overflow:hidden}
-.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:25px;padding:18px;font-weight:bold;text-shadow:0 1px 5px #000}
-.top span{opacity:.6}.top .aktif{opacity:1;border-bottom:3px solid #fff;padding-bottom:5px}
-.feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
-.feed::-webkit-scrollbar{display:none}
-.video{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#111}
-.video video{width:100%;height:100%;object-fit:cover}
-.info{position:absolute;left:15px;bottom:85px;right:85px;text-shadow:0 1px 5px #000}
-.info h3{margin-bottom:8px;font-size:18px}
-.info p{font-size:15px;line-height:1.4}
-.aksi{position:absolute;right:12px;bottom:85px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;font-size:12px;text-shadow:0 1px 5px #000}
-.aksi div{font-size:34px;cursor:pointer}
-.aksi small{display:block;font-size:12px;margin-top:2px}
-.bawah{position:fixed;left:0;right:0;bottom:0;z-index:10;height:62px;background:#000;display:flex;justify-content:space-around;align-items:center;font-size:12px;border-top:1px solid #222}
-.bawah b{font-size:22px;display:block;text-align:center}
-.plus{background:#fff;color:#000;border-radius:8px;padding:2px 12px;font-size:24px!important}
+body{background:#000;color:#fff}
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
+.video{height:100dvh;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center}
+.judul{font-size:42px;font-weight:900;text-align:center;padding:20px;text-shadow:2px 2px 10px #000}
+.atas{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:25px;padding:18px;font-weight:bold}
+.logo{position:absolute;left:15px;font-size:22px;font-weight:900}
+.cari{position:absolute;right:15px;font-size:22px}
+.kanan{position:absolute;right:12px;bottom:110px;display:flex;flex-direction:column;gap:20px;text-align:center;font-size:13px}
+.kanan button{width:52px;height:52px;border-radius:50%;border:0;font-size:24px;background:rgba(0,0,0,.35);color:#fff}
+.bawah{position:absolute;left:15px;right:85px;bottom:95px;line-height:1.5}
+.akun{font-weight:900;font-size:19px}
+.menu{position:fixed;bottom:0;left:0;right:0;height:72px;background:#000;border-top:1px solid #333;display:flex;justify-content:space-around;align-items:center;z-index:5;font-size:12px;text-align:center}
+.plus{width:58px;height:40px;border:0;border-radius:12px;background:#fff;color:#000;font-size:30px;font-weight:900}
+#buat{display:none;position:fixed;inset:0;background:#111;z-index:10;padding:25px}
+#buat h1{margin-bottom:20px}
+input,textarea{width:100%;padding:15px;margin:10px 0;border-radius:12px;border:1px solid #444;background:#222;color:#fff;font-size:16px}
+.posting{width:100%;padding:16px;border:0;border-radius:12px;background:#fff;color:#000;font-weight:900;font-size:17px}
+.tutup{float:right;background:none;border:0;color:#fff;font-size:28px}
+.merah{color:#ff2d55!important}
 </style>
 </head>
 <body>
 
-<div class="top"><span>Mengikuti</span><span class="aktif">Untuk Anda</span></div>
+<div class="atas">
+<div class="logo">JOSJIS</div>
+<div>Mengikuti</div><div>Untuk Kamu</div>
+<div class="cari">⌕</div>
+</div>
 
-<div class="feed" id="feed"></div>
+<div id="feed"></div>
 
-<div class="bawah">
-  <div><b>⌂</b>Beranda</div>
-  <div><b>⌕</b>Cari</div>
-  <div class="plus">+</div>
-  <div><b>▭</b>Kotak Masuk</div>
-  <div><b>◉</b>Profil</div>
+<div id="buat">
+<button class="tutup" onclick="tutup()">×</button>
+<h1>Buat Video</h1>
+<input id="judul" placeholder="Judul video">
+<textarea id="caption" placeholder="Caption"></textarea>
+<button class="posting" onclick="posting()">Posting</button>
+</div>
+
+<div class="menu">
+<div>⌂<br>Beranda</div>
+<div>👥<br>Teman</div>
+<button class="plus" onclick="buka()">+</button>
+<div>💬<br>Pesan</div>
+<div>👤<br>Profil</div>
 </div>
 
 <script>
-const data=[
-{user:"@josjis",caption:"Video pertama JOSJIS 🔥 #josjis",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
-{user:"@josjis",caption:"Swipe ke atas lagi 👆 #fyp",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"},
-{user:"@josjis",caption:"Video ketiga, lanjut terus 😎",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
-{user:"@josjis",caption:"Masih bisa swipe lagi 🔥",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"},
-{user:"@josjis",caption:"Video terakhir, balik ke atas ya",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"}
+let data=[
+{judul:"JOSJIS 🔥",akun:"@josjis",caption:"Video pendek pertama di JOSJIS",musik:"♪ suara asli - josjis",warna:"linear-gradient(160deg,#ff2d55,#7b2ff7)",like:12800},
+{judul:"SAT-SET ⚡",akun:"@arijar",caption:"Cepat, langsung beres",musik:"♪ musik trending",warna:"linear-gradient(160deg,#00c6ff,#0072ff)",like:8400},
+{judul:"WAT-WET 💨",akun:"@josjis",caption:"Scroll terus, jangan berhenti",musik:"♪ suara asli - josjis",warna:"linear-gradient(160deg,#f7971e,#ffd200)",like:5200},
+{judul:"BLAS-BLUS 🚀",akun:"@arijar",caption:"Langsung tembus",musik:"♪ musik trending",warna:"linear-gradient(160deg,#11998e,#38ef7d)",like:3100}
 ];
 
-const feed=document.getElementById("feed");
-data.forEach(d=>{
-  feed.innerHTML+=`
-  <section class="video">
-    <video src="${d.src}" loop muted playsinline></video>
-    <div class="info"><h3>${d.user}</h3><p>${d.caption}</p></div>
-    <div class="aksi">
-      <div onclick="this.firstChild.textContent='❤️'">🤍<small>12,3 rb</small></div>
-      <div>💬<small>456</small></div>
-      <div>↗️<small>Bagikan</small></div>
-    </div>
-  </section>`;
+function tampil(){
+let feed=document.getElementById("feed");
+feed.innerHTML="";
+data.forEach(function(v,i){
+feed.innerHTML+=`
+<section class="video" style="background:${v.warna}">
+<div class="judul">${v.judul}</div>
+<div class="kanan">
+<div><button onclick="like(this,${i})">♥</button><br><span>${v.like}</span></div>
+<div><button>💬</button><br>320</div>
+<div><button onclick="this.classList.toggle('merah')">🔖</button><br>Simpan</div>
+<div><button>↗</button><br>Bagikan</div>
+</div>
+<div class="bawah">
+<div class="akun">${v.akun}</div>
+<div>${v.caption}</div>
+<div>${v.musik}</div>
+</div>
+</section>`;
 });
-
-const videos=document.querySelectorAll("video");
-const obs=new IntersectionObserver(es=>{
-  es.forEach(e=>{
-    if(e.isIntersecting){e.target.play()}else{e.target.pause()}
-  });
-},{threshold:.6});
-videos.forEach(v=>{
-  obs.observe(v);
-  v.onclick=()=>v.paused?v.play():v.pause();
-});
+}
+function like(btn,i){
+btn.classList.toggle("merah");
+data[i].like+=btn.classList.contains("merah")?1:-1;
+btn.parentElement.querySelector("span").textContent=data[i].like;
+}
+function buka(){document.getElementById("buat").style.display="block"}
+function tutup(){document.getElementById("buat").style.display="none"}
+function posting(){
+let j=document.getElementById("judul").value;
+let c=document.getElementById("caption").value;
+if(!j)return;
+data.unshift({judul:j,akun:"@kamu",caption:c,musik:"♪ suara asli - kamu",warna:"linear-gradient(160deg,#fc4a1a,#f7b733)",like:0});
+tampil();tutup();
+document.getElementById("feed").scrollTop=0;
+}
+tampil();
 </script>
 </body>
 </html>
