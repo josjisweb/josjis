@@ -4,160 +4,204 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Josjis</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#000;color:#fff;overflow:hidden}
-header{position:fixed;top:0;left:0;right:0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:50;background:linear-gradient(#000c,#0000)}
-.logo{font-size:34px;font-weight:900;font-style:italic;letter-spacing:-2px;cursor:pointer;color:#ff2e9a;text-shadow:2px 2px 0 #ff7ac3,4px 4px 0 #7a003f,0 0 18px #ff2e9a;transform:rotate(-3deg)}
-.logo span{color:#fff;text-shadow:2px 2px 0 #ff2e9a}
-.btn-plus{width:48px;height:48px;background:#111;color:#fff;border:2px solid #333;border-radius:12px;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 5px 0 #000,0 8px 14px #000,inset 0 2px 2px #fff6,inset 0 -3px 4px #000}
-.btn-plus:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
-#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
-#feed::-webkit-scrollbar{display:none}
-.item{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;background:#000}
-.item iframe,.item video{width:100%;height:100%;border:0}
-.info{position:absolute;left:14px;right:80px;bottom:24px;z-index:5;text-shadow:1px 1px 4px #000;pointer-events:none}
-.info h2{font-size:20px;margin-bottom:6px}
-.info p{color:#ff7ac3;font-weight:700}
-.kosong{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#aaa;font-weight:700}
-.popup{position:fixed;inset:0;background:#000d;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+body{background:#000;color:#fff;min-height:100dvh}
+#ruangan{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 10px;padding:70px 18px 30px;max-width:520px;margin:0 auto}
+.kursi{text-align:center}
+.bulat{width:62px;height:62px;border-radius:50%;border:0;background:#666;color:#fff;font-size:34px;cursor:pointer;margin:0 auto;display:block;position:relative;z-index:1}
+.bulat.berbicara::before,.bulat.berbicara::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid var(--warna);z-index:-1;animation:gelombang 1.2s ease-out infinite;pointer-events:none}
+.bulat.berbicara::after{animation-delay:.6s}
+@keyframes gelombang{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.nama{margin-top:8px;font-size:14px;font-weight:700;min-height:18px;word-break:break-word}
+.popup{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .popup.show{display:flex}
-.box{background:#000;border:2px solid #333;border-radius:18px;width:100%;max-width:430px;max-height:90dvh;overflow:auto;padding:20px;color:#fff;font-weight:700}
-.box h3{font-size:24px;margin-bottom:16px}
-label{display:block;margin:14px 0 6px}
-input{width:100%;padding:14px;border-radius:10px;border:2px solid #444;background:#111;color:#fff;font-size:16px;font-weight:700;outline:none}
-input:focus{border-color:#ff2e9a}
-.hash-wrap{display:flex;align-items:center;background:#111;border:2px solid #444;border-radius:10px;overflow:hidden}
-.hash-wrap b{padding-left:14px;color:#ff2e9a;font-size:20px}
-.hash-wrap input{border:0;background:transparent}
-.row{display:flex;gap:12px;margin-top:20px}
-.row button,.btn-cari{flex:1;padding:14px;border:0;border-radius:10px;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
-.merah{background:#e50914}.hijau{background:#00a651}.btn-cari{background:#ff2e9a;width:100%;margin-top:14px}
-.hasil{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.hasil-item{display:flex;gap:10px;align-items:center;background:#111;border:1px solid #333;border-radius:10px;padding:10px}
-.hasil-item div{flex:1;min-width:0}
-.hasil-item b,.hasil-item small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hasil-item small{color:#ff7ac3}
-.hapus{background:#e50914;color:#fff;border:0;width:42px;height:42px;border-radius:9px;font-size:20px;cursor:pointer}
-.tutup{float:right;background:#222;color:#fff;border:0;width:38px;height:38px;border-radius:9px;font-size:20px;cursor:pointer}
+.box{background:#666;color:#fff;width:100%;max-width:380px;border-radius:18px;padding:22px;font-weight:700;text-align:center}
+.box p{font-size:19px;line-height:1.4}
+.box input{width:100%;padding:14px;border:0;border-radius:10px;font-size:17px;font-weight:700;outline:none;color:#000}
+.baris{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.silang{background:none;border:0;color:#ffeb00;font-size:42px;font-weight:900;cursor:pointer;line-height:1;padding:0 10px}
+.oranye{background:#ff7a00;color:#fff;border:0;border-radius:999px;padding:13px 34px;font-size:17px;font-weight:900;cursor:pointer}
+#status{position:fixed;left:0;right:0;bottom:18px;text-align:center;color:#888;font-size:13px;font-weight:700;padding:0 16px}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo" id="logo">Jos<span>jis</span></div>
-  <button class="btn-plus" id="btnPlus">+</button>
-</header>
-
-<main id="feed"></main>
-
-<div class="popup" id="popupTambah">
-  <div class="box">
-    <h3>Tambah Video</h3>
-    <label>URL Embed</label>
-    <input id="inputUrl" placeholder="Tempel URL / kode embed di sini">
-    <label>Judul</label>
-    <input id="inputJudul" placeholder="Tulis judul">
-    <label>Hashtag</label>
-    <div class="hash-wrap"><b>#</b><input id="inputHashtag" placeholder="tulis tanpa #"></div>
-    <div class="row">
-      <button class="merah" id="btnBatal">batal</button>
-      <button class="hijau" id="btnKirim">kirim</button>
-    </div>
-  </div>
-</div>
-
-<div class="popup" id="popupCari">
-  <div class="box">
-    <button class="tutup" id="btnTutupCari">×</button>
-    <h3>Cari Hashtag</h3>
-    <div class="hash-wrap"><b>#</b><input id="inputCari" placeholder="tulis tanpa #"></div>
-    <button class="btn-cari" id="btnCari">cari</button>
-    <div class="hasil" id="hasilCari"></div>
-  </div>
-</div>
-
+<div id="ruangan"></div>
+<div id="status">Menghubungkan...</div>
+<div class="popup" id="popupNaik"><div class="box">
+<input id="inputNama" placeholder="Tulis nama">
+<div class="baris"><button class="silang" id="batalNaik">×</button><button class="oranye" id="btnNaik">naik</button></div>
+</div></div>
+<div class="popup" id="popupKeluar"><div class="box">
+<p>anda ingin meninggalkan ruangan ?</p>
+<div class="baris"><button class="silang" id="batalKeluar">×</button><button class="oranye" id="btnKeluar">turun</button></div>
+</div></div>
 <script>
-let data = JSON.parse(localStorage.getItem('josjis_data') || '[]');
-const feed = document.getElementById('feed');
-function simpan(){ localStorage.setItem('josjis_data', JSON.stringify(data)); }
-function konversi(input){
-  let s = input.trim();
-  let m = s.match(/src=["']([^"']+)["']/i);
-  if(m) s = m[1];
-  s = s.replace(/&amp;/g,'&');
-  m = s.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  if(m) return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=0&rel=0&playsinline=1';
-  m = s.match(/tiktok\.com\/.*\/video\/(\d+)/) || s.match(/tiktok\.com\/embed\/v2\/(\d+)/);
-  if(m) return 'https://www.tiktok.com/embed/v2/' + m[1];
-  m = s.match(/instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
-  if(m) return 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed';
-  if(s.includes('facebook.com') || s.includes('fb.watch')){
-    if(s.includes('/plugins/video.php')) return s;
-    return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(s) + '&show_text=false';
-  }
-  m = s.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if(m) return 'https://player.vimeo.com/video/' + m[1];
-  m = s.match(/dailymotion\.com\/video\/([A-Za-z0-9]+)/);
-  if(m) return 'https://www.dailymotion.com/embed/video/' + m[1];
-  if(s.startsWith('//')) s = 'https:' + s;
-  return s;
+const ID_RUANGAN='josjis-arijar-live-2026';
+const WARNA=['#ff2e9a','#00c2ff','#00d563','#ff7a00','#9b5cff','#ff3b30','#00d5c5','#ffd60a'];
+const JUMLAH=8;
+let kursi=Array.from({length:JUMLAH},function(){return{nama:'',peerId:''};});
+let peer=null,sayaHost=false,koneksiHost=null,koneksi={};
+let kursiSaya=-1,kursiDipilih=-1,micStream=null;
+let semuaId=new Set(),panggilan={};
+const ruangan=document.getElementById('ruangan');
+const statusEl=document.getElementById('status');
+function status(t){statusEl.textContent=t;}
+function gambar(){
+  ruangan.innerHTML=kursi.map(function(k,i){
+    const isi=k.nama?'':'＋';
+    const warna=k.nama?WARNA[i]:'#666';
+    return '<div class="kursi"><button id="kursi-'+i+'" class="bulat" style="background:'+warna+';--warna:'+warna+'" onclick="klikKursi('+i+')">'+isi+'</button><div class="nama">'+k.nama+'</div></div>';
+  }).join('');
 }
-function tampil(){
-  if(!data.length){
-    feed.innerHTML = '<div class="kosong">Belum ada video.<br>Klik tombol + di kanan atas.</div>';
+gambar();
+function klikKursi(i){
+  if(kursi[i].nama){
+    if(kursi[i].peerId===peer.id)document.getElementById('popupKeluar').classList.add('show');
     return;
   }
-  feed.innerHTML = data.map(v => `
-    <section class="item">
-      <iframe src="${v.url}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe>
-      <div class="info"><h2>${v.judul}</h2><p>${v.hashtag ? '#'+v.hashtag : ''}</p></div>
-    </section>`).join('');
+  if(kursiSaya!==-1)return;
+  kursiDipilih=i;
+  document.getElementById('popupNaik').classList.add('show');
+  document.getElementById('inputNama').focus();
 }
-const popupTambah = document.getElementById('popupTambah');
-const inputUrl = document.getElementById('inputUrl');
-const inputJudul = document.getElementById('inputJudul');
-const inputHashtag = document.getElementById('inputHashtag');
-document.getElementById('btnPlus').onclick = () => popupTambah.classList.add('show');
-document.getElementById('btnBatal').onclick = () => {
-  inputUrl.value = ''; inputJudul.value = ''; inputHashtag.value = '';
-  popupTambah.classList.remove('show');
+function tutupNaik(){
+  document.getElementById('inputNama').value='';
+  kursiDipilih=-1;
+  document.getElementById('popupNaik').classList.remove('show');
+}
+document.getElementById('batalNaik').onclick=tutupNaik;
+document.getElementById('batalKeluar').onclick=function(){document.getElementById('popupKeluar').classList.remove('show');};
+document.getElementById('btnNaik').onclick=function(){
+  const nama=document.getElementById('inputNama').value.trim();
+  if(!nama)return;
+  const seat=kursiDipilih; tutupNaik();
+  if(sayaHost)prosesNaik(peer.id,seat,nama);
+  else koneksiHost.send({type:'naik',seat:seat,nama:nama});
 };
-document.getElementById('btnKirim').onclick = () => {
-  if(!inputUrl.value.trim()){ alert('URL embed masih kosong'); return; }
-  data.unshift({
-    id: Date.now(),
-    url: konversi(inputUrl.value),
-    judul: inputJudul.value.trim(),
-    hashtag: inputHashtag.value.trim().replace(/^#+/,'').replace(/\s+/g,'')
+document.getElementById('btnKeluar').onclick=function(){
+  document.getElementById('popupKeluar').classList.remove('show');
+  berhentiMic();
+  if(sayaHost)prosesTurun(peer.id);
+  else koneksiHost.send({type:'turun'});
+  kursiSaya=-1;
+  status('Kau keluar dari kursi. Masih bisa melihat dan mendengar mereka berbincang.');
+};
+peer=new Peer(ID_RUANGAN);
+peer.on('open',function(){
+  sayaHost=true;semuaId.add(peer.id);
+  status('Ruangan siap. Klik bulatan + untuk naik.');
+  peer.on('connection',function(conn){
+    koneksi[conn.peer]=conn;semuaId.add(conn.peer);
+    conn.on('open',function(){kirimSemua();});
+    conn.on('data',function(d){
+      if(d.type==='naik')prosesNaik(conn.peer,d.seat,d.nama);
+      if(d.type==='turun')prosesTurun(conn.peer);
+    });
+    conn.on('close',function(){semuaId.delete(conn.peer);delete koneksi[conn.peer];prosesTurun(conn.peer);});
   });
-  simpan(); tampil();
-  inputUrl.value = ''; inputJudul.value = ''; inputHashtag.value = '';
-  popupTambah.classList.remove('show');
-  feed.scrollTop = 0;
-};
-const popupCari = document.getElementById('popupCari');
-const inputCari = document.getElementById('inputCari');
-const hasilCari = document.getElementById('hasilCari');
-document.getElementById('logo').onclick = () => {
-  popupCari.classList.add('show');
-  tampilHasil('');
-};
-document.getElementById('btnTutupCari').onclick = () => popupCari.classList.remove('show');
-document.getElementById('btnCari').onclick = () => tampilHasil(inputCari.value);
-function tampilHasil(kata){
-  kata = kata.trim().replace(/^#+/,'').toLowerCase();
-  let hasil = kata ? data.filter(v => v.hashtag.toLowerCase().includes(kata)) : data;
-  hasilCari.innerHTML = hasil.length ? hasil.map(v => `
-    <div class="hasil-item">
-      <div><b>${v.judul || '(tanpa judul)'}</b><small>#${v.hashtag} • ${v.url}</small></div>
-      <button class="hapus" onclick="hapusData(${v.id})">🗑</button>
-    </div>`).join('') : '<p>Tidak ada hasil.</p>';
+  peer.on('call',terimaSuara);
+});
+peer.on('error',function(err){if(err.type==='unavailable-id')jadiTamu();});
+function prosesNaik(peerId,seat,nama){
+  if(kursi[seat].nama)return;
+  if(kursi.some(function(k){return k.peerId===peerId;}))return;
+  kursi[seat]={nama:nama,peerId:peerId};
+  kirimSemua();
+  if(peerId===peer.id)disetujui(seat);
+  else if(koneksi[peerId])koneksi[peerId].send({type:'disetujui',seat:seat});
 }
-function hapusData(id){
-  data = data.filter(v => v.id !== id);
-  simpan(); tampil(); tampilHasil(inputCari.value);
+function prosesTurun(peerId){
+  kursi=kursi.map(function(k){return k.peerId===peerId?{nama:'',peerId:''}:k;});
+  kirimSemua();
 }
-tampil();
+function kirimSemua(){
+  gambar();
+  const data={type:'keadaan',kursi:kursi,semuaId:[...semuaId]};
+  Object.values(koneksi).forEach(function(c){if(c.open)c.send(data);});
+  panggilYangBaru();
+}
+function jadiTamu(){
+  sayaHost=false;peer=new Peer();
+  peer.on('open',function(id){
+    semuaId.add(ID_RUANGAN);semuaId.add(id);
+    koneksiHost=peer.connect(ID_RUANGAN);
+    koneksiHost.on('data',function(d){
+      if(d.type==='keadaan'){kursi=d.kursi;semuaId=new Set(d.semuaId);gambar();panggilYangBaru();}
+      if(d.type==='disetujui')disetujui(d.seat);
+    });
+    status('Klik bulatan + untuk naik, atau dengarkan saja.');
+  });
+  peer.on('call',terimaSuara);
+}
+async function disetujui(seat){
+  kursiSaya=seat;
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
+  }catch(e){status('Mic ditolak. Izinkan mic di browser.');return;}
+  status('Kau sudah naik. Suaramu terdengar semua orang.');
+  pantauSuara(peer.id,micStream);
+  panggilYangBaru();
+}
+function panggilYangBaru(){
+  if(!micStream||!peer)return;
+  semuaId.forEach(function(id){
+    if(id===peer.id||panggilan[id])return;
+    panggilan[id]=peer.call(id,micStream);
+    panggilan[id].on('stream',function(s){putarSuara(id,s);});
+    panggilan[id].on('close',function(){delete panggilan[id];});
+  });
+}
+function terimaSuara(call){
+  call.answer(micStream||undefined);
+  call.on('stream',function(s){putarSuara(call.peer,s);});
+}
+function putarSuara(id,stream){
+  let a=document.getElementById('suara-'+id);
+  if(!a){
+    a=document.createElement('audio');
+    a.id='suara-'+id;a.autoplay=true;a.playsInline=true;
+    document.body.appendChild(a);
+  }
+  a.srcObject=stream;
+  a.play().catch(function(){});
+  pantauSuara(id,stream);
+}
+let audioCtx=null;const sedangDipantau={};
+function pantauSuara(id,stream){
+  if(sedangDipantau[id]===stream)return;
+  sedangDipantau[id]=stream;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const sumber=audioCtx.createMediaStreamSource(stream);
+    const analyser=audioCtx.createAnalyser();
+    analyser.fftSize=512;
+    sumber.connect(analyser);
+    const data=new Uint8Array(analyser.fftSize);
+    (function cek(){
+      if(sedangDipantau[id]!==stream)return;
+      analyser.getByteTimeDomainData(data);
+      let jumlah=0;
+      for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;jumlah+=v*v;}
+      const volume=Math.sqrt(jumlah/data.length);
+      const idx=kursi.findIndex(function(k){return k.peerId===id;});
+      if(idx!==-1){
+        const el=document.getElementById('kursi-'+idx);
+        if(el)el.classList.toggle('berbicara',volume>0.03);
+      }
+      requestAnimationFrame(cek);
+    })();
+  }catch(e){}
+}
+function berhentiMic(){
+  Object.values(panggilan).forEach(function(c){c.close();});
+  panggilan={};
+  if(micStream)micStream.getTracks().forEach(function(t){t.stop();});
+  micStream=null;
+  if(peer)delete sedangDipantau[peer.id];
+}
 </script>
 </body>
 </html>
