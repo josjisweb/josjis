@@ -2,100 +2,160 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JOSJIS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Josjis</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff}
-#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
-.video{height:100dvh;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center}
-.judul{font-size:42px;font-weight:900;text-align:center;padding:20px;text-shadow:2px 2px 10px #000}
-.atas{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:25px;padding:18px;font-weight:bold}
-.logo{position:absolute;left:15px;font-size:22px;font-weight:900}
-.cari{position:absolute;right:15px;font-size:22px}
-.kanan{position:absolute;right:12px;bottom:110px;display:flex;flex-direction:column;gap:20px;text-align:center;font-size:13px}
-.kanan button{width:52px;height:52px;border-radius:50%;border:0;font-size:24px;background:rgba(0,0,0,.35);color:#fff}
-.bawah{position:absolute;left:15px;right:85px;bottom:95px;line-height:1.5}
-.akun{font-weight:900;font-size:19px}
-.menu{position:fixed;bottom:0;left:0;right:0;height:72px;background:#000;border-top:1px solid #333;display:flex;justify-content:space-around;align-items:center;z-index:5;font-size:12px;text-align:center}
-.plus{width:58px;height:40px;border:0;border-radius:12px;background:#fff;color:#000;font-size:30px;font-weight:900}
-#buat{display:none;position:fixed;inset:0;background:#111;z-index:10;padding:25px}
-#buat h1{margin-bottom:20px}
-input,textarea{width:100%;padding:15px;margin:10px 0;border-radius:12px;border:1px solid #444;background:#222;color:#fff;font-size:16px}
-.posting{width:100%;padding:16px;border:0;border-radius:12px;background:#fff;color:#000;font-weight:900;font-size:17px}
-.tutup{float:right;background:none;border:0;color:#fff;font-size:28px}
-.merah{color:#ff2d55!important}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:50;background:linear-gradient(#000c,#0000)}
+.logo{font-size:34px;font-weight:900;font-style:italic;letter-spacing:-2px;cursor:pointer;color:#ff2e9a;text-shadow:2px 2px 0 #ff7ac3,4px 4px 0 #7a003f,0 0 18px #ff2e9a;transform:rotate(-3deg)}
+.logo span{color:#fff;text-shadow:2px 2px 0 #ff2e9a}
+.btn-plus{width:48px;height:48px;background:#111;color:#fff;border:2px solid #333;border-radius:12px;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 5px 0 #000,0 8px 14px #000,inset 0 2px 2px #fff6,inset 0 -3px 4px #000}
+.btn-plus:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.item{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;background:#000}
+.item iframe,.item video{width:100%;height:100%;border:0}
+.info{position:absolute;left:14px;right:80px;bottom:24px;z-index:5;text-shadow:1px 1px 4px #000;pointer-events:none}
+.info h2{font-size:20px;margin-bottom:6px}
+.info p{color:#ff7ac3;font-weight:700}
+.kosong{height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#aaa;font-weight:700}
+.popup{position:fixed;inset:0;background:#000d;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.popup.show{display:flex}
+.box{background:#000;border:2px solid #333;border-radius:18px;width:100%;max-width:430px;max-height:90dvh;overflow:auto;padding:20px;color:#fff;font-weight:700}
+.box h3{font-size:24px;margin-bottom:16px}
+label{display:block;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:10px;border:2px solid #444;background:#111;color:#fff;font-size:16px;font-weight:700;outline:none}
+input:focus{border-color:#ff2e9a}
+.hash-wrap{display:flex;align-items:center;background:#111;border:2px solid #444;border-radius:10px;overflow:hidden}
+.hash-wrap b{padding-left:14px;color:#ff2e9a;font-size:20px}
+.hash-wrap input{border:0;background:transparent}
+.row{display:flex;gap:12px;margin-top:20px}
+.row button,.btn-cari{flex:1;padding:14px;border:0;border-radius:10px;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.merah{background:#e50914}.hijau{background:#00a651}.btn-cari{background:#ff2e9a;width:100%;margin-top:14px}
+.hasil{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.hasil-item{display:flex;gap:10px;align-items:center;background:#111;border:1px solid #333;border-radius:10px;padding:10px}
+.hasil-item div{flex:1;min-width:0}
+.hasil-item b,.hasil-item small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hasil-item small{color:#ff7ac3}
+.hapus{background:#e50914;color:#fff;border:0;width:42px;height:42px;border-radius:9px;font-size:20px;cursor:pointer}
+.tutup{float:right;background:#222;color:#fff;border:0;width:38px;height:38px;border-radius:9px;font-size:20px;cursor:pointer}
 </style>
 </head>
 <body>
+<header>
+  <div class="logo" id="logo">Jos<span>jis</span></div>
+  <button class="btn-plus" id="btnPlus">+</button>
+</header>
 
-<div class="atas">
-<div class="logo">JOSJIS</div>
-<div>Mengikuti</div><div>Untuk Kamu</div>
-<div class="cari">⌕</div>
+<main id="feed"></main>
+
+<div class="popup" id="popupTambah">
+  <div class="box">
+    <h3>Tambah Video</h3>
+    <label>URL Embed</label>
+    <input id="inputUrl" placeholder="Tempel URL / kode embed di sini">
+    <label>Judul</label>
+    <input id="inputJudul" placeholder="Tulis judul">
+    <label>Hashtag</label>
+    <div class="hash-wrap"><b>#</b><input id="inputHashtag" placeholder="tulis tanpa #"></div>
+    <div class="row">
+      <button class="merah" id="btnBatal">batal</button>
+      <button class="hijau" id="btnKirim">kirim</button>
+    </div>
+  </div>
 </div>
 
-<div id="feed"></div>
-
-<div id="buat">
-<button class="tutup" onclick="tutup()">×</button>
-<h1>Buat Video</h1>
-<input id="judul" placeholder="Judul video">
-<textarea id="caption" placeholder="Caption"></textarea>
-<button class="posting" onclick="posting()">Posting</button>
-</div>
-
-<div class="menu">
-<div>⌂<br>Beranda</div>
-<div>👥<br>Teman</div>
-<button class="plus" onclick="buka()">+</button>
-<div>💬<br>Pesan</div>
-<div>👤<br>Profil</div>
+<div class="popup" id="popupCari">
+  <div class="box">
+    <button class="tutup" id="btnTutupCari">×</button>
+    <h3>Cari Hashtag</h3>
+    <div class="hash-wrap"><b>#</b><input id="inputCari" placeholder="tulis tanpa #"></div>
+    <button class="btn-cari" id="btnCari">cari</button>
+    <div class="hasil" id="hasilCari"></div>
+  </div>
 </div>
 
 <script>
-let data=[
-{judul:"JOSJIS 🔥",akun:"@josjis",caption:"Video pendek pertama di JOSJIS",musik:"♪ suara asli - josjis",warna:"linear-gradient(160deg,#ff2d55,#7b2ff7)",like:12800},
-{judul:"SAT-SET ⚡",akun:"@arijar",caption:"Cepat, langsung beres",musik:"♪ musik trending",warna:"linear-gradient(160deg,#00c6ff,#0072ff)",like:8400},
-{judul:"WAT-WET 💨",akun:"@josjis",caption:"Scroll terus, jangan berhenti",musik:"♪ suara asli - josjis",warna:"linear-gradient(160deg,#f7971e,#ffd200)",like:5200},
-{judul:"BLAS-BLUS 🚀",akun:"@arijar",caption:"Langsung tembus",musik:"♪ musik trending",warna:"linear-gradient(160deg,#11998e,#38ef7d)",like:3100}
-];
-
+let data = JSON.parse(localStorage.getItem('josjis_data') || '[]');
+const feed = document.getElementById('feed');
+function simpan(){ localStorage.setItem('josjis_data', JSON.stringify(data)); }
+function konversi(input){
+  let s = input.trim();
+  let m = s.match(/src=["']([^"']+)["']/i);
+  if(m) s = m[1];
+  s = s.replace(/&amp;/g,'&');
+  m = s.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if(m) return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=0&rel=0&playsinline=1';
+  m = s.match(/tiktok\.com\/.*\/video\/(\d+)/) || s.match(/tiktok\.com\/embed\/v2\/(\d+)/);
+  if(m) return 'https://www.tiktok.com/embed/v2/' + m[1];
+  m = s.match(/instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
+  if(m) return 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed';
+  if(s.includes('facebook.com') || s.includes('fb.watch')){
+    if(s.includes('/plugins/video.php')) return s;
+    return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(s) + '&show_text=false';
+  }
+  m = s.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if(m) return 'https://player.vimeo.com/video/' + m[1];
+  m = s.match(/dailymotion\.com\/video\/([A-Za-z0-9]+)/);
+  if(m) return 'https://www.dailymotion.com/embed/video/' + m[1];
+  if(s.startsWith('//')) s = 'https:' + s;
+  return s;
+}
 function tampil(){
-let feed=document.getElementById("feed");
-feed.innerHTML="";
-data.forEach(function(v,i){
-feed.innerHTML+=`
-<section class="video" style="background:${v.warna}">
-<div class="judul">${v.judul}</div>
-<div class="kanan">
-<div><button onclick="like(this,${i})">♥</button><br><span>${v.like}</span></div>
-<div><button>💬</button><br>320</div>
-<div><button onclick="this.classList.toggle('merah')">🔖</button><br>Simpan</div>
-<div><button>↗</button><br>Bagikan</div>
-</div>
-<div class="bawah">
-<div class="akun">${v.akun}</div>
-<div>${v.caption}</div>
-<div>${v.musik}</div>
-</div>
-</section>`;
-});
+  if(!data.length){
+    feed.innerHTML = '<div class="kosong">Belum ada video.<br>Klik tombol + di kanan atas.</div>';
+    return;
+  }
+  feed.innerHTML = data.map(v => `
+    <section class="item">
+      <iframe src="${v.url}" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe>
+      <div class="info"><h2>${v.judul}</h2><p>${v.hashtag ? '#'+v.hashtag : ''}</p></div>
+    </section>`).join('');
 }
-function like(btn,i){
-btn.classList.toggle("merah");
-data[i].like+=btn.classList.contains("merah")?1:-1;
-btn.parentElement.querySelector("span").textContent=data[i].like;
+const popupTambah = document.getElementById('popupTambah');
+const inputUrl = document.getElementById('inputUrl');
+const inputJudul = document.getElementById('inputJudul');
+const inputHashtag = document.getElementById('inputHashtag');
+document.getElementById('btnPlus').onclick = () => popupTambah.classList.add('show');
+document.getElementById('btnBatal').onclick = () => {
+  inputUrl.value = ''; inputJudul.value = ''; inputHashtag.value = '';
+  popupTambah.classList.remove('show');
+};
+document.getElementById('btnKirim').onclick = () => {
+  if(!inputUrl.value.trim()){ alert('URL embed masih kosong'); return; }
+  data.unshift({
+    id: Date.now(),
+    url: konversi(inputUrl.value),
+    judul: inputJudul.value.trim(),
+    hashtag: inputHashtag.value.trim().replace(/^#+/,'').replace(/\s+/g,'')
+  });
+  simpan(); tampil();
+  inputUrl.value = ''; inputJudul.value = ''; inputHashtag.value = '';
+  popupTambah.classList.remove('show');
+  feed.scrollTop = 0;
+};
+const popupCari = document.getElementById('popupCari');
+const inputCari = document.getElementById('inputCari');
+const hasilCari = document.getElementById('hasilCari');
+document.getElementById('logo').onclick = () => {
+  popupCari.classList.add('show');
+  tampilHasil('');
+};
+document.getElementById('btnTutupCari').onclick = () => popupCari.classList.remove('show');
+document.getElementById('btnCari').onclick = () => tampilHasil(inputCari.value);
+function tampilHasil(kata){
+  kata = kata.trim().replace(/^#+/,'').toLowerCase();
+  let hasil = kata ? data.filter(v => v.hashtag.toLowerCase().includes(kata)) : data;
+  hasilCari.innerHTML = hasil.length ? hasil.map(v => `
+    <div class="hasil-item">
+      <div><b>${v.judul || '(tanpa judul)'}</b><small>#${v.hashtag} • ${v.url}</small></div>
+      <button class="hapus" onclick="hapusData(${v.id})">🗑</button>
+    </div>`).join('') : '<p>Tidak ada hasil.</p>';
 }
-function buka(){document.getElementById("buat").style.display="block"}
-function tutup(){document.getElementById("buat").style.display="none"}
-function posting(){
-let j=document.getElementById("judul").value;
-let c=document.getElementById("caption").value;
-if(!j)return;
-data.unshift({judul:j,akun:"@kamu",caption:c,musik:"♪ suara asli - kamu",warna:"linear-gradient(160deg,#fc4a1a,#f7b733)",like:0});
-tampil();tutup();
-document.getElementById("feed").scrollTop=0;
+function hapusData(id){
+  data = data.filter(v => v.id !== id);
+  simpan(); tampil(); tampilHasil(inputCari.value);
 }
 tampil();
 </script>
