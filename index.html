@@ -4,9 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JOSJIS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:25px;padding:18px;font-weight:bold;text-shadow:0 1px 5px #000}
+.top span{opacity:.6}.top .aktif{opacity:1;border-bottom:3px solid #fff;padding-bottom:5px}
+.feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.video{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#111}
+.video video{width:100%;height:100%;object-fit:cover}
+.info{position:absolute;left:15px;bottom:85px;right:85px;text-shadow:0 1px 5px #000}
+.info h3{margin-bottom:8px;font-size:18px}
+.info p{font-size:15px;line-height:1.4}
+.aksi{position:absolute;right:12px;bottom:85px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;font-size:12px;text-shadow:0 1px 5px #000}
+.aksi div{font-size:34px;cursor:pointer}
+.aksi small{display:block;font-size:12px;margin-top:2px}
+.bawah{position:fixed;left:0;right:0;bottom:0;z-index:10;height:62px;background:#000;display:flex;justify-content:space-around;align-items:center;font-size:12px;border-top:1px solid #222}
+.bawah b{font-size:22px;display:block;text-align:center}
+.plus{background:#fff;color:#000;border-radius:8px;padding:2px 12px;font-size:24px!important}
+</style>
 </head>
 <body>
-<h1>JOSJIS</h1>
-<p>Web online.</p>
+
+<div class="top"><span>Mengikuti</span><span class="aktif">Untuk Anda</span></div>
+
+<div class="feed" id="feed"></div>
+
+<div class="bawah">
+  <div><b>⌂</b>Beranda</div>
+  <div><b>⌕</b>Cari</div>
+  <div class="plus">+</div>
+  <div><b>▭</b>Kotak Masuk</div>
+  <div><b>◉</b>Profil</div>
+</div>
+
+<script>
+const data=[
+{user:"@josjis",caption:"Video pertama JOSJIS 🔥 #josjis",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
+{user:"@josjis",caption:"Swipe ke atas lagi 👆 #fyp",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"},
+{user:"@josjis",caption:"Video ketiga, lanjut terus 😎",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
+{user:"@josjis",caption:"Masih bisa swipe lagi 🔥",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"},
+{user:"@josjis",caption:"Video terakhir, balik ke atas ya",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"}
+];
+
+const feed=document.getElementById("feed");
+data.forEach(d=>{
+  feed.innerHTML+=`
+  <section class="video">
+    <video src="${d.src}" loop muted playsinline></video>
+    <div class="info"><h3>${d.user}</h3><p>${d.caption}</p></div>
+    <div class="aksi">
+      <div onclick="this.firstChild.textContent='❤️'">🤍<small>12,3 rb</small></div>
+      <div>💬<small>456</small></div>
+      <div>↗️<small>Bagikan</small></div>
+    </div>
+  </section>`;
+});
+
+const videos=document.querySelectorAll("video");
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){e.target.play()}else{e.target.pause()}
+  });
+},{threshold:.6});
+videos.forEach(v=>{
+  obs.observe(v);
+  v.onclick=()=>v.paused?v.play():v.pause();
+});
+</script>
 </body>
 </html>
